@@ -1,5 +1,5 @@
 {
-  "name": "ohmeganet",
+  "name": "Constructora Alfa y Omega",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -14,5 +14,11 @@
     "@astrojs/sitemap": "^3.5.1",
     "astro": "^5.13.7",
     "sharp": "^0.34.3"
+  },
+  "devDependencies": {
+    "@astrojs/tailwind": "^6.0.2",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.0.24"
   }
 }

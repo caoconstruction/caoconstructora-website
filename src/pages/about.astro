@@ -1,63 +1,1241 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import Button from '../components/ui/Button.astro';
+import { COMPANY_NAME, COMPANY_EMAIL, COMPANY_PHONE, SOCIAL_LINKS } from '../consts';
+
+import buildingImg    from '../assets/building.jpg';
+import building2Img   from '../assets/building2.jpg';
+import remodelingImg  from '../assets/remodeling.jpg';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage={AboutHeroImage}
+<MainLayout
+  title="Sobre Nosotros"
+  description="Conoce a Constructora Alfa y Omega: empresa constructora integral en Ecuador especializada en diseño, edificación, instalaciones técnicas, remodelaciones y obras llave en mano."
 >
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+  <!-- ─── Hero de página ─────────────────────────────────────────── -->
+  <div class="page-hero">
+    <div class="page-hero__content">
+      <span class="page-hero__eyebrow">Nuestra empresa</span>
+      <h1 class="page-hero__title">Sobre {COMPANY_NAME}</h1>
+      <p class="page-hero__subtitle">
+        Más de una década construyendo proyectos sólidos,<br class="hidden sm:inline" />
+        desde el diseño hasta la entrega final, en Ecuador.
+      </p>
+    </div>
+    <div class="page-hero__rule" aria-hidden="true"></div>
+  </div>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+  <!-- ─── Historia / Quiénes somos ──────────────────────────────── -->
+  <section class="about-section">
+    <div class="story-row">
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+      <!-- Bloque de imágenes -->
+      <div class="story-row__media">
+        <div class="story-row__img-main">
+          <img
+            src={buildingImg.src}
+            alt="Edificio intervenido por Constructora Alfa y Omega"
+            width={buildingImg.width}
+            height={buildingImg.height}
+            loading="eager"
+            decoding="async"
+            class="story-row__img"
+          />
+          <div class="story-row__img-accent" aria-hidden="true"></div>
+          <span class="story-row__badge">Ecuador &amp; USA</span>
+        </div>
+        <div class="story-row__thumbs">
+          <div class="story-row__thumb-wrap">
+            <img
+              src={building2Img.src}
+              alt="Proyecto de construcción Constructora Alfa y Omega"
+              width={building2Img.width}
+              height={building2Img.height}
+              loading="lazy"
+              decoding="async"
+              class="story-row__thumb-img"
+            />
+          </div>
+          <div class="story-row__thumb-wrap">
+            <img
+              src={remodelingImg.src}
+              alt="Remodelación realizada por Constructora Alfa y Omega"
+              width={remodelingImg.width}
+              height={remodelingImg.height}
+              loading="lazy"
+              decoding="async"
+              class="story-row__thumb-img"
+            />
+          </div>
+        </div>
+      </div>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+      <!-- Bloque de texto -->
+      <div class="story-row__body">
+        <span class="story-row__eyebrow">Quiénes somos</span>
+        <h2 class="story-row__title">Una constructora integral enfocada en resultados reales</h2>
+        <div class="story-row__divider" aria-hidden="true"></div>
+        <p class="story-row__desc">
+          {COMPANY_NAME} nació con la visión de ofrecer un servicio completo de construcción:
+          desde el estudio y diseño del proyecto hasta la entrega final, con materiales de
+          primera calidad y un equipo comprometido con cada detalle.
+        </p>
+        <p class="story-row__desc">
+          Trabajamos en Quito y sus alrededores con especialistas en construcción, movimientos
+          de tierra, instalaciones técnicas (eléctricas, sanitarias, climatización y seguridad),
+          remodelaciones y proyectos llave en mano. Cada obra que firmamos cumple con las
+          normativas vigentes y los más altos estándares de seguridad.
+        </p>
+        <div class="story-row__pills">
+          <span class="story-row__pill">Quito, Ecuador</span>
+          <span class="story-row__pill">+10 años de experiencia</span>
+          <span class="story-row__pill">Obra llave en mano</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Valores ────────────────────────────────────────────────── -->
+  <section class="values-section">
+    <div class="values-section__inner">
+
+      <div class="values-header">
+        <span class="values-header__eyebrow">Lo que nos define</span>
+        <h2 class="values-header__title">Nuestros valores</h2>
+        <p class="values-header__sub">Los principios que guían cada proyecto, desde el primer presupuesto hasta el soporte post-entrega.</p>
+      </div>
+
+      <div class="values-grid">
+
+        <article class="value-card">
+          <div class="value-card__icon-wrap" aria-hidden="true">
+            <svg class="value-card__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="value-card__title">Seguridad</h3>
+          <p class="value-card__desc">Cada obra cumple con las normativas de construcción vigentes para proteger a las personas y sus bienes. No hay atajos cuando están en juego vidas.</p>
+          <div class="value-card__accent" aria-hidden="true"></div>
+        </article>
+
+        <article class="value-card value-card--featured">
+          <div class="value-card__icon-wrap" aria-hidden="true">
+            <svg class="value-card__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="value-card__title">Eficiencia</h3>
+          <p class="value-card__desc">Planificamos y ejecutamos cada etapa con precisión para entregar obras en tiempo y presupuesto, sin desperdicios ni imprevistos innecesarios.</p>
+          <div class="value-card__accent" aria-hidden="true"></div>
+        </article>
+
+        <article class="value-card">
+          <div class="value-card__icon-wrap" aria-hidden="true">
+            <svg class="value-card__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="value-card__title">Compromiso</h3>
+          <p class="value-card__desc">Acompañamos a nuestros clientes en cada etapa del proyecto, desde el diseño inicial hasta el soporte post-instalación. Su éxito es el nuestro.</p>
+          <div class="value-card__accent" aria-hidden="true"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Por qué elegirnos + estadísticas ──────────────────────── -->
+  <section class="why-section">
+    <div class="why-section__inner">
+
+      <div class="why-header">
+        <span class="why-header__eyebrow">Nuestras razones</span>
+        <h2 class="why-header__title">¿Por qué elegirnos?</h2>
+        <p class="why-header__sub">Más de una década construyendo proyectos con calidad y compromiso en Ecuador.</p>
+      </div>
+
+      <div class="why-body">
+
+        <!-- Lista de razones -->
+        <ul class="why-list">
+          {[
+            { label: 'Equipo especializado en construcción con experiencia comprobada',  icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z' },
+            { label: 'Atención personalizada y presupuesto sin costo',                   icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' },
+            { label: 'Materiales de primera calidad con garantía extendida',             icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' },
+            { label: 'Gestión integral: diseño, construcción y entrega llave en mano',  icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+            { label: 'Operación en Quito y sus alrededores',                            icon: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z' },
+            { label: 'Cumplimiento estricto de normativas de construcción vigentes',    icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
+          ].map(item => (
+            <li class="why-list__item">
+              <span class="why-list__icon-wrap" aria-hidden="true">
+                <svg class="why-list__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={item.icon} />
+                </svg>
+              </span>
+              <span class="why-list__label">{item.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Estadísticas -->
+        <div class="stats-panel">
+          <div class="stats-panel__bg" aria-hidden="true"></div>
+          <div class="stats-grid">
+
+            <div class="stat-item">
+              <p class="stat-item__num">10<span class="stat-item__sup">+</span></p>
+              <p class="stat-item__label">Años de experiencia</p>
+            </div>
+
+            <div class="stat-item">
+              <p class="stat-item__num">10<span class="stat-item__sup">+</span></p>
+              <p class="stat-item__label">Certificados</p>
+            </div>
+
+            <div class="stat-item">
+              <p class="stat-item__num">5<span class="stat-item__sup">+</span></p>
+              <p class="stat-item__label">Proyectos completados</p>
+            </div>
+
+            <div class="stat-item">
+              <p class="stat-item__num">6</p>
+              <p class="stat-item__label">Servicios especializados</p>
+            </div>
+
+          </div>
+
+          <div class="stats-panel__cta">
+            <p class="stats-panel__cta-text">¿Listo para empezar tu proyecto?</p>
+            <a href="https://wa.me/593990556843" target="_blank" rel="noopener noreferrer" class="stats-panel__btn">
+              Solicitar presupuesto
+              <svg class="stats-panel__btn-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Síguenos en redes ───────────────────────────────────────── -->
+  <section class="social-section">
+    <div class="social-section__inner">
+
+      <div class="social-section__header">
+        <span class="social-section__eyebrow">Comunidad</span>
+        <h2 class="social-section__title">Síguenos y sé parte de cada obra</h2>
+        <p class="social-section__sub">
+          Compartimos el proceso real de nuestros proyectos: avances, acabados, consejos y mucho más.
+          Únete a nuestra comunidad y mantente al día con todo lo que construimos.
+        </p>
+      </div>
+
+      <div class="social-cards">
+
+        <!-- WhatsApp -->
+        <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" class="social-card social-card--wa">
+          <div class="social-card__icon-wrap">
+            <svg class="social-card__icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </div>
+          <div class="social-card__body">
+            <p class="social-card__name">WhatsApp</p>
+            <p class="social-card__handle">Escríbenos directamente</p>
+            <p class="social-card__desc">Resolvemos tus dudas al instante y coordinamos tu proyecto sin complicaciones.</p>
+          </div>
+          <span class="social-card__cta">Iniciar chat →</span>
+        </a>
+
+        <!-- Instagram -->
+        <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" class="social-card social-card--ig">
+          <div class="social-card__icon-wrap">
+            <svg class="social-card__icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </div>
+          <div class="social-card__body">
+            <p class="social-card__name">Instagram</p>
+            <p class="social-card__handle">@caoconstructora_</p>
+            <p class="social-card__desc">Fotos y videos de nuestras obras en tiempo real. Inspírate con cada proyecto terminado.</p>
+          </div>
+          <span class="social-card__cta">Seguir →</span>
+        </a>
+
+        <!-- Facebook -->
+        <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" class="social-card social-card--fb">
+          <div class="social-card__icon-wrap">
+            <svg class="social-card__icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </div>
+          <div class="social-card__body">
+            <p class="social-card__name">Facebook</p>
+            <p class="social-card__handle">Constructora Alfa y Omega</p>
+            <p class="social-card__desc">Últimas noticias, proyectos destacados y testimonios de nuestros clientes satisfechos.</p>
+          </div>
+          <span class="social-card__cta">Seguir página →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+
+</MainLayout>
+
+<style>
+  /* ══════════════════════════════════════════════════════════════
+     HERO DE PÁGINA  (idéntica fórmula que projects.astro / services.astro)
+  ══════════════════════════════════════════════════════════════ */
+  .page-hero {
+    position: relative;
+    padding-top: calc(5rem + 3.5rem);
+    padding-bottom: 3.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    background: #08375a;
+    overflow: hidden;
+  }
+  @media (min-width: 640px) {
+    .page-hero {
+      padding-top: calc(5rem + 4rem);
+      padding-bottom: 4rem;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .page-hero {
+      padding-top: calc(5rem + 5rem);
+      padding-bottom: 5rem;
+    }
+  }
+
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 60% 110%, rgba(200,184,97,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at -10% 50%, rgba(14,90,140,0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .page-hero__content {
+    position: relative;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  .page-hero__eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c8b861;
+    margin-bottom: 0.75rem;
+  }
+
+  .page-hero__title {
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: #ffffff;
+    margin-bottom: 1rem;
+  }
+
+  .page-hero__subtitle {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.62);
+    line-height: 1.6;
+    max-width: 40rem;
+  }
+
+  .page-hero__rule {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, #c8b861 0%, rgba(200,184,97,0.3) 40%, transparent 100%);
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     SECCIÓN HISTORIA
+  ══════════════════════════════════════════════════════════════ */
+  .about-section {
+    background: #f8f9fb;
+    padding: 4.5rem 1rem 5rem;
+  }
+  @media (min-width: 640px) {
+    .about-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .about-section { padding: 5.5rem 2rem 6.5rem; }
+  }
+
+  /* ── Fila historia (imagen + texto) ── */
+  .story-row {
+    max-width: 72rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    /* reveal */
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
+  }
+  .story-row.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (min-width: 768px) {
+    .story-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .story-row {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+    }
+  }
+
+  /* ── Bloque de imágenes (mismo patrón que svc-row__media) ── */
+  .story-row__media {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 0.75rem;
+  }
+
+  .story-row__img-main {
+    position: relative;
+    border-radius: 1.125rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #dde3eb;
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.04),
+      0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .story-row__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  .story-row__img-main:hover .story-row__img {
+    transform: scale(1.04);
+  }
+
+  /* Franja gold en la base de la imagen */
+  .story-row__img-accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, #c8b861, rgba(200,184,97,0.3));
+    z-index: 3;
+  }
+
+  /* Badge "Ecuador & USA" sobre la imagen */
+  .story-row__badge {
+    position: absolute;
+    top: 0.875rem;
+    left: 0.875rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #08375a;
+    background: #c8b861;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    z-index: 3;
+    line-height: 1.5;
+  }
+
+  /* Miniaturas */
+  .story-row__thumbs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .story-row__thumb-wrap {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #dde3eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .story-row__thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+  }
+  .story-row__thumb-wrap:hover .story-row__thumb-img {
+    transform: scale(1.06);
+  }
+
+  /* ── Bloque de texto ── */
+  .story-row__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .story-row__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c8b861;
+  }
+
+  .story-row__title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 900;
+    color: #08375a;
+    line-height: 1.15;
+  }
+
+  .story-row__divider {
+    width: 2.5rem;
+    height: 3px;
+    background: #c8b861;
+    border-radius: 2px;
+    margin-top: -0.25rem;
+  }
+
+  .story-row__desc {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.75;
+  }
+
+  /* Pills de localización */
+  .story-row__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .story-row__pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #08375a;
+    background: rgba(8,55,90,0.08);
+    border: 1px solid rgba(8,55,90,0.14);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     SECCIÓN VALORES
+  ══════════════════════════════════════════════════════════════ */
+  .values-section {
+    background: #08375a;
+    padding: 5rem 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .values-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(200,184,97,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  @media (min-width: 640px) {
+    .values-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .values-section { padding: 6rem 2rem; }
+  }
+
+  .values-section__inner {
+    position: relative;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .values-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .values-header__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c8b861;
+  }
+
+  .values-header__title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .values-header__sub {
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    color: rgba(255,255,255,0.55);
+    max-width: 34rem;
+    line-height: 1.65;
+  }
+
+  /* Grid de valores */
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .values-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .values-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* Value card */
+  .value-card {
+    position: relative;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 1.25rem;
+    padding: 2rem 1.75rem 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
+    transition: background 0.25s, border-color 0.25s, transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    /* reveal */
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .value-card.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .value-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(200,184,97,0.25);
+    transform: translateY(-3px);
+  }
+
+  /* Variante featured (centro): borde dorado sutil */
+  .value-card--featured {
+    border-color: rgba(200,184,97,0.22);
+    background: rgba(200,184,97,0.06);
+  }
+
+  /* Icono */
+  .value-card__icon-wrap {
+    width: 3rem;
+    height: 3rem;
+    background: rgba(200,184,97,0.12);
+    border: 1px solid rgba(200,184,97,0.2);
+    border-radius: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .value-card__icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: #c8b861;
+  }
+
+  .value-card__title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .value-card__desc {
+    font-size: 0.9375rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  /* Línea decorativa gold en la base izquierda */
+  .value-card__accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 2.5rem;
+    height: 2px;
+    background: #c8b861;
+    border-radius: 0 2px 0 0;
+    opacity: 0;
+    transition: opacity 0.25s, width 0.25s;
+  }
+  .value-card:hover .value-card__accent {
+    opacity: 1;
+    width: 100%;
+  }
+  .value-card--featured .value-card__accent {
+    opacity: 0.5;
+    width: 3rem;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     SECCIÓN POR QUÉ ELEGIRNOS
+  ══════════════════════════════════════════════════════════════ */
+  .why-section {
+    background: #ffffff;
+    padding: 5rem 1rem;
+  }
+  @media (min-width: 640px) {
+    .why-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .why-section { padding: 6rem 2rem; }
+  }
+
+  .why-section__inner {
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .why-header {
+    margin-bottom: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .why-header__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c8b861;
+  }
+
+  .why-header__title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 900;
+    color: #08375a;
+    line-height: 1.1;
+  }
+
+  .why-header__sub {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.65;
+    max-width: 36rem;
+  }
+
+  /* Layout lista + stats */
+  .why-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .why-body {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .why-body {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 5rem;
+    }
+  }
+
+  /* Lista de razones */
+  .why-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .why-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    /* reveal */
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1);
+  }
+  .why-list__item:first-child { padding-top: 0; }
+  .why-list__item:last-child { border-bottom: none; padding-bottom: 0; }
+  .why-list__item.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .why-list__icon-wrap {
+    width: 2rem;
+    height: 2rem;
+    background: rgba(8,55,90,0.06);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .why-list__icon {
+    width: 1rem;
+    height: 1rem;
+    color: #08375a;
+  }
+
+  .why-list__label {
+    font-size: 0.9375rem;
+    color: #334155;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+
+  /* Panel de estadísticas */
+  .stats-panel {
+    position: relative;
+    background: #08375a;
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    overflow: hidden;
+    box-shadow:
+      0 4px 6px rgba(0,0,0,0.04),
+      0 16px 40px rgba(8,55,90,0.18);
+    /* reveal */
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1);
+  }
+  .stats-panel.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stats-panel__bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 90% 70% at 50% 110%, rgba(200,184,97,0.16) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .stats-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-bottom: 2rem;
+  }
+
+  .stat-item {
+    padding: 1.25rem 0.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .stat-item:nth-child(odd) {
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+  .stat-item:nth-child(3),
+  .stat-item:nth-child(4) {
+    border-bottom: none;
+  }
+
+  .stat-item__num {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    font-weight: 900;
+    color: #c8b861;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-item__sup {
+    font-size: 0.55em;
+    vertical-align: super;
+    line-height: 0;
+  }
+
+  .stat-item__label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* CTA interno del panel */
+  .stats-panel__cta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.09);
+  }
+
+  .stats-panel__cta-text {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+  }
+
+  .stats-panel__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #08375a;
+    background: #c8b861;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    min-height: 44px;
+    transition: background 0.2s, gap 0.2s;
+  }
+  .stats-panel__btn:hover {
+    background: #b8a751;
+    gap: 0.75rem;
+  }
+
+  .stats-panel__btn-arrow {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .stats-panel__btn:hover .stats-panel__btn-arrow {
+    transform: translateX(3px);
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     CTA FINAL  (idéntico a projects.astro / services.astro)
+  ══════════════════════════════════════════════════════════════ */
+  .cta-section {
+    background: #08375a;
+    padding: 5rem 1rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 640px) {
+    .cta-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+
+  .cta-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 120%, rgba(200,184,97,0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-section__inner {
+    position: relative;
+    max-width: 42rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .cta-section__accent {
+    width: 2.5rem;
+    height: 3px;
+    background: #c8b861;
+    border-radius: 2px;
+  }
+
+  .cta-section__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #c8b861;
+  }
+
+  .cta-section__title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .cta-section__body {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+    max-width: 34rem;
+  }
+
+  .cta-section__btn {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ACCESIBILIDAD
+  ══════════════════════════════════════════════════════════════ */
+  @media (prefers-reduced-motion: reduce) {
+    .story-row,
+    .value-card,
+    .why-list__item,
+    .stats-panel {
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+    .story-row__img,
+    .story-row__thumb-img {
+      transition: none;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     SECCIÓN REDES SOCIALES
+  ══════════════════════════════════════════════════════════════ */
+  .social-section {
+    background: #f8fafc;
+    padding: 5rem 1rem;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .social-section__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .social-section__header {
+    text-align: center;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .social-section__eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #08375a;
+    background: rgba(8,55,90,0.08);
+    border: 1px solid rgba(8,55,90,0.14);
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .social-section__title {
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .social-section__sub {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.75;
+  }
+
+  /* Cards grid */
+  .social-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .social-cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1024px) {
+    .social-cards { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .social-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    border: 1px solid #e2e8f0;
+    background: white;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .social-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+  }
+
+  .social-card__icon-wrap {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .social-card__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  /* Colores por red */
+  .social-card--wa { border-color: #d1fae5; }
+  .social-card--wa:hover { border-color: #6ee7b7; }
+  .social-card--wa .social-card__icon-wrap { background: #dcfce7; color: #16a34a; }
+  .social-card--wa .social-card__cta { color: #16a34a; }
+
+  .social-card--ig { border-color: #fce7f3; }
+  .social-card--ig:hover { border-color: #f9a8d4; }
+  .social-card--ig .social-card__icon-wrap { background: #fdf2f8; color: #db2777; }
+  .social-card--ig .social-card__cta { color: #db2777; }
+
+  .social-card--fb { border-color: #dbeafe; }
+  .social-card--fb:hover { border-color: #93c5fd; }
+  .social-card--fb .social-card__icon-wrap { background: #eff6ff; color: #2563eb; }
+  .social-card--fb .social-card__cta { color: #2563eb; }
+
+  .social-card__body { flex: 1; }
+
+  .social-card__name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+  }
+
+  .social-card__handle {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-bottom: 0.6rem;
+  }
+
+  .social-card__desc {
+    font-size: 0.875rem;
+    color: #475569;
+    line-height: 1.6;
+  }
+
+  .social-card__cta {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-top: auto;
+  }
+</style>
+
+<script>
+  // ─── Utilidad: observar elementos y añadir is-visible ────────
+  function observeReveal(selector: string, options?: IntersectionObserverInit) {
+    const els = document.querySelectorAll<HTMLElement>(selector);
+    if (!els.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, ...options }
+    );
+    els.forEach(el => observer.observe(el));
+  }
+
+  // ─── Fila historia ────────────────────────────────────────────
+  observeReveal(".story-row");
+
+  // ─── Cards de valores (escalonado) ───────────────────────────
+  const valueCards = document.querySelectorAll<HTMLElement>(".value-card");
+  const valObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement;
+          const idx = Array.from(valueCards).indexOf(el);
+          setTimeout(() => el.classList.add("is-visible"), idx * 100);
+          valObserver.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.07 }
+  );
+  valueCards.forEach(card => valObserver.observe(card));
+
+  // ─── Items de la lista (escalonado) ──────────────────────────
+  const listItems = document.querySelectorAll<HTMLElement>(".why-list__item");
+  const listObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement;
+          const idx = Array.from(listItems).indexOf(el);
+          setTimeout(() => el.classList.add("is-visible"), idx * 60);
+          listObserver.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.05 }
+  );
+  listItems.forEach(item => listObserver.observe(item));
+
+  // ─── Panel de estadísticas ────────────────────────────────────
+  observeReveal(".stats-panel");
+</script>

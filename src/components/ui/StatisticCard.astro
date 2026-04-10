@@ -1,0 +1,17 @@
+---
+interface Props {
+  statistic: string;
+  label: string;
+  theme?: "light" | "dark";
+}
+
+const { statistic, label, theme = "light" } = Astro.props;
+
+const numClass   = theme === "dark" ? "text-white"      : "text-brand-500";
+const labelClass = theme === "dark" ? "text-slate-400"  : "text-gray-600";
+---
+
+<div class="text-center">
+  <div class={`text-4xl sm:text-5xl md:text-6xl font-black ${numClass} mb-2 md:mb-3`}>{statistic}</div>
+  <div class={`text-xs sm:text-sm font-medium uppercase tracking-widest ${labelClass}`}>{label}</div>
+</div>
