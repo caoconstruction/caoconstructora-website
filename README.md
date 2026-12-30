@@ -1,84 +1,91 @@
-# CAO Constructora — Sitio Web Oficial
+# CAO Constructora: official website
 
-Sitio web corporativo de **Constructora Alfa y Omega (CAO)**, empresa de construcción integral con sede en Quito, Ecuador.
+Corporate website for **Constructora Alfa y Omega (CAO)**, a full-service construction company based in Quito, Ecuador.
+I designed, built and deployed this site for the client, and I maintain it.
 
-## Stack tecnológico
+**Live site:** [caoconstructora.com](https://caoconstructora.com)
 
-- [Astro 5](https://astro.build) — framework principal (generación estática)
-- [Tailwind CSS 3](https://tailwindcss.com) — estilos utilitarios
-- [TypeScript](https://www.typescriptlang.org) — tipado estático
-- [MDX](https://mdxjs.com) — contenido de blog y cursos
-- [Sharp](https://sharp.pixelplumbing.com) — optimización de imágenes en build
+## Tech stack
 
-## Requisitos previos
+- [Astro 5](https://astro.build): main framework (static site generation)
+- [Tailwind CSS 3](https://tailwindcss.com): utility-first styling
+- [TypeScript](https://www.typescriptlang.org): static typing
+- [MDX](https://mdxjs.com): blog and course content
+- [Sharp](https://sharp.pixelplumbing.com): image optimization at build time
 
-- Node.js 18 o superior
-- npm 9 o superior
+## Prerequisites
 
-## Instalación
+- Node.js 18 or later
+- npm 9 or later
+
+## Installation
 
 ```bash
 npm install
 ```
 
-## Comandos
+## Commands
 
-| Comando           | Descripción                              |
+| Command           | Description                              |
 |-------------------|------------------------------------------|
-| `npm run dev`     | Servidor local en `localhost:4321`       |
-| `npm run build`   | Compila el sitio en `./dist/`            |
-| `npm run preview` | Vista previa del build de producción     |
+| `npm run dev`     | Local dev server at `localhost:4321`     |
+| `npm run build`   | Builds the site into `./dist/`           |
+| `npm run preview` | Previews the production build            |
 
-## Estructura del proyecto
+## Project structure
 
 ```
 src/
-├── assets/          # Imágenes y SVGs (procesados por Astro)
-├── components/      # Componentes Astro reutilizables
-│   └── ui/          # Componentes UI base (Button, Section, etc.)
+├── assets/          # Images and SVGs (processed by Astro)
+├── components/      # Reusable Astro components
+│   └── ui/          # Base UI components (Button, Section, etc.)
 ├── content/
-│   ├── blog/        # Posts del blog (.md / .mdx)
-│   └── courses/     # Cursos (.md / .mdx)
-├── data/            # Datos estructurados (proyectos, servicios)
-├── layouts/         # Plantillas de página
-├── pages/           # Rutas públicas del sitio
-├── scripts/         # Utilidades TypeScript (animaciones, galerías)
-└── styles/          # CSS global
+│   ├── blog/        # Blog posts (.md / .mdx)
+│   └── courses/     # Courses (.md / .mdx)
+├── data/            # Structured data (projects, services)
+├── layouts/         # Page templates
+├── pages/           # Public site routes
+├── scripts/         # TypeScript utilities (animations, galleries)
+└── styles/          # Global CSS
 public/
-└── fonts/           # Fuentes web (Atkinson Hyperlegible)
+└── fonts/           # Web fonts (Atkinson Hyperlegible)
 ```
 
-## Páginas
+## Pages
 
-| Ruta         | Descripción                        |
+| Route        | Description                        |
 |--------------|------------------------------------|
-| `/`          | Página principal                   |
-| `/services`  | Servicios ofrecidos                |
-| `/projects`  | Proyectos realizados               |
-| `/about`     | Sobre la empresa                   |
+| `/`          | Home page                          |
+| `/services`  | Services offered                   |
+| `/projects`  | Completed projects                 |
+| `/about`     | About the company                  |
 | `/blog`      | Blog                               |
-| `/courses`   | Cursos y capacitaciones            |
+| `/courses`   | Courses and training               |
 
-## Contenido editable
+## Editable content
 
-- **Servicios** — `src/data/services.ts`
-- **Proyectos** — `src/data/projects.ts`
-- **Constantes del sitio** (nombre, teléfono, email, redes) — `src/consts.ts`
-- **Blog** — agregar archivos `.md` o `.mdx` en `src/content/blog/`
-- **Cursos** — agregar archivos `.md` en `src/content/courses/`
+- **Services**: `src/data/services.ts`
+- **Projects**: `src/data/projects.ts`
+- **Site constants** (name, phone, email, social links): `src/consts.ts`
+- **Blog**: add `.md` or `.mdx` files to `src/content/blog/`
+- **Courses**: add `.md` files to `src/content/courses/`
 
-## Despliegue
+## Deployment
 
-El sitio genera archivos estáticos en `./dist/` compatibles con cualquier hosting estático. Configurado para el dominio `https://caoconstructora.com`.
+The site builds to static files in `./dist/` that work with any static host. It is configured for the domain `https://caoconstructora.com`.
 
 ```bash
 npm run build
-# Subir el contenido de ./dist/ al servidor
+# Upload the contents of ./dist/ to the server
 ```
 
-## Contacto
+## Contact
 
-- Web: [caoconstructora.com](https://caoconstructora.com)
+- Website: [caoconstructora.com](https://caoconstructora.com)
 - Email: info@caoconstructora.com
 - WhatsApp: +593 99 055 6843
 - Instagram: [@caoconstructora_](https://www.instagram.com/caoconstructora_/)
+
+## Credits
+
+Published with the client's permission. The logo, photos and company content belong to Constructora Alfa y Omega.
